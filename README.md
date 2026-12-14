@@ -159,3 +159,7 @@ and is deprecated. What changed:
 - `HttpError` can carry a JSON `response` and `headers`.
 - Static files are read asynchronously, `HEAD` is honoured, and more media types are mapped.
 - `close()` stops the server.
+
+## License
+
+MIT
