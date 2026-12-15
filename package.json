@@ -1,7 +1,7 @@
 {
   "name": "@skuldai/http-trigger",
   "version": "2.1.0",
-  "description": "Turn HTTP requests into @codeinkit/flows executions: routes declared as `triggers` in flow files, CORS, security headers, static/SPA serving, body parsing.",
+  "description": "Turn HTTP requests into @skuldai/flows executions: routes declared as `triggers` in flow files, CORS, security headers, static/SPA serving, body parsing.",
   "main": "dist/index.js",
   "scripts": {
     "build": "rm -rf dist && tsc",
@@ -29,7 +29,7 @@
     "access": "public"
   },
   "devDependencies": {
-    "@codeinkit/flows": "4.0.0-alpha.1",
+    "@skuldai/flows": "4.0.0",
     "@types/debug": "^4.1.12",
     "@types/jest": "^29.5.14",
     "@types/node": "^20.10.0",

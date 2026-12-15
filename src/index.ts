@@ -11,7 +11,7 @@
  *
  * Every execution also gets `{ signal, runId }` as the 4th argument of `flows.execute`: the signal
  * aborts when the client disconnects before the response finished, the runId names the request.
- * Engines that support it (@codeinkit/flows >= 4) hand them to actions as `ctx.signal` / `ctx.runId`.
+ * Engines that support it (@skuldai/flows >= 4) hand them to actions as `ctx.signal` / `ctx.runId`.
  */
 import fs from 'fs';
 import path from 'path';
@@ -69,7 +69,7 @@ export interface HttpTriggerOptions {
     exposeRunId?: boolean;
     /**
      * Also put `signal` and `runId` on the per-request unsafe object, for engines whose `execute` ignores the
-     * 4th argument (flows < 4). Default `false`: with @codeinkit/flows 4 `ports`, a scope key that collides
+     * 4th argument (flows < 4). Default `false`: with @skuldai/flows 4 `ports`, a scope key that collides
      * with a port named `signal` or `runId` makes `execute` reject.
      */
     scopeRunContext?: boolean;
