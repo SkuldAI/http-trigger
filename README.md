@@ -1,4 +1,4 @@
-# @codeinkit/http-trigger
+# @skuldai/http-trigger
 
 Turns HTTP requests into [`@codeinkit/flows`](https://www.npmjs.com/package/@codeinkit/flows) executions.
 A flow file opts in by exporting a trigger; the server maps the route to the flow, runs it with
@@ -20,7 +20,7 @@ function formatResponse(data: { story: unknown }) {
 ```
 
 ```ts
-import HttpTrigger from '@codeinkit/http-trigger';
+import HttpTrigger from '@skuldai/http-trigger';
 
 const http = new HttpTrigger(flows, unsafe, {
   cors: { origin: ['https://app.example'], credentials: true },
@@ -132,7 +132,7 @@ A browser on another origin can read `X-Run-Id` only if your CORS setup lists it
 Put one of these first in a flow that reads a body:
 
 ```ts
-import { handleJson, handleUrlEncodedExtended } from '@codeinkit/http-trigger';
+import { handleJson, handleUrlEncodedExtended } from '@skuldai/http-trigger';
 export default [handleJson, getUser, createStory];   // data.body is the parsed JSON
 ```
 

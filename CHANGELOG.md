@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Package renamed to `@skuldai/http-trigger` (the repository moved to
+  [SkuldAI/http-trigger](https://github.com/SkuldAI/http-trigger)). The old npm name
+  `@codeinkit/http-trigger` keeps working but will be deprecated; switch installs and imports
+  to the new name. No API changes.
+
 ## 2.1.0
 
 Additive; nothing changes for existing callers.

@@ -1,5 +1,5 @@
 /**
- * @codeinkit/http-trigger — turns HTTP requests into flow executions.
+ * @skuldai/http-trigger — turns HTTP requests into flow executions.
  *
  * A flow file opts in by exporting a trigger:
  *   export const triggers = [{ type: 'http', method: 'POST', path: 'stories/:id' }];

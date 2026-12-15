@@ -1,5 +1,5 @@
 {
-  "name": "@codeinkit/http-trigger",
+  "name": "@skuldai/http-trigger",
   "version": "2.1.0",
   "description": "Turn HTTP requests into @codeinkit/flows executions: routes declared as `triggers` in flow files, CORS, security headers, static/SPA serving, body parsing.",
   "main": "dist/index.js",
@@ -17,6 +17,17 @@
   ],
   "author": "",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SkuldAI/http-trigger.git"
+  },
+  "homepage": "https://github.com/SkuldAI/http-trigger#readme",
+  "bugs": {
+    "url": "https://github.com/SkuldAI/http-trigger/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "@codeinkit/flows": "4.0.0-alpha.1",
     "@types/debug": "^4.1.12",
