@@ -1,6 +1,6 @@
-# @codeinkit/http-trigger
+# @skuldai/http-trigger
 
-Turns HTTP requests into [`@codeinkit/flows`](https://www.npmjs.com/package/@codeinkit/flows) executions.
+Turns HTTP requests into [`@skuldai/flows`](https://www.npmjs.com/package/@skuldai/flows) executions.
 A flow file opts in by exporting a trigger; the server maps the route to the flow, runs it with
 the request, and writes the result back.
 
@@ -20,7 +20,7 @@ function formatResponse(data: { story: unknown }) {
 ```
 
 ```ts
-import HttpTrigger from '@codeinkit/http-trigger';
+import HttpTrigger from '@skuldai/http-trigger';
 
 const http = new HttpTrigger(flows, unsafe, {
   cors: { origin: ['https://app.example'], credentials: true },
@@ -38,7 +38,7 @@ http.listen(3000);
 | `data` | `{ params, query, headers }` — `params` from `:segments`, `query` from the query string |
 | `unsafe` | `{ ...unsafe, req, res }` — a fresh copy per request; writing into it never leaks to other requests |
 | return | `{ status?, response?, headers?, redirect?, httpSent? }` |
-| `ctx` | with `@codeinkit/flows` 4: `ctx.signal` (aborts when the client disconnects) and `ctx.runId` — see [Cancellation and run ids](#cancellation-and-run-ids) |
+| `ctx` | with `@skuldai/flows` 4: `ctx.signal` (aborts when the client disconnects) and `ctx.runId` — see [Cancellation and run ids](#cancellation-and-run-ids) |
 
 `response` is JSON-encoded. `{ type: 'Buffer', data }` (a serialised Buffer) is sent raw.
 `redirect` sends a 302. `httpSent: true` means the flow wrote the response itself.
@@ -71,7 +71,7 @@ Any other thrown error is a `500` with the body `"Internal server error"`.
 
 Every request gets an `AbortSignal` and a run id, passed to the engine as the 4th argument:
 `flows.execute(flowName, { params, query, headers }, { ...unsafe, req, res }, { signal, runId })`.
-With `@codeinkit/flows` 4 they reach every action as `ctx.signal` and `ctx.runId`, and the
+With `@skuldai/flows` 4 they reach every action as `ctx.signal` and `ctx.runId`, and the
 run id is part of every hook payload.
 
 ```ts
@@ -119,10 +119,10 @@ A browser on another origin can read `X-Run-Id` only if your CORS setup lists it
 
 - `data` is still `{ params, query, headers }` and `unsafe` is still `{ ...unsafe, req, res }`.
   Nothing is added to either by default.
-- Engines whose `execute` takes three arguments (`@codeinkit/flows` < 4, or your own object)
+- Engines whose `execute` takes three arguments (`@skuldai/flows` < 4, or your own object)
   ignore the 4th one and keep working unchanged; they get no `ctx.signal` / `ctx.runId`.
 - For those engines, `scopeRunContext: true` adds `unsafe.signal` and `unsafe.runId`. It is
-  opt-in because `@codeinkit/flows` 4 rejects an execution whose scope has a key that is also
+  opt-in because `@skuldai/flows` 4 rejects an execution whose scope has a key that is also
   a port: an app with a port named `signal` or `runId` would break. With flows 4, use `ctx`.
 - A legacy engine cannot stop a flow between actions. The flow runs to its end unless an
   action checks `unsafe.signal`; its result is then dropped, not written to a closed socket.
@@ -132,7 +132,7 @@ A browser on another origin can read `X-Run-Id` only if your CORS setup lists it
 Put one of these first in a flow that reads a body:
 
 ```ts
-import { handleJson, handleUrlEncodedExtended } from '@codeinkit/http-trigger';
+import { handleJson, handleUrlEncodedExtended } from '@skuldai/http-trigger';
 export default [handleJson, getUser, createStory];   // data.body is the parsed JSON
 ```
 
@@ -145,7 +145,7 @@ custom parsers.
 `{ type: 'http' }` entry of its `triggers` export. The flow name is the file path relative to
 the folder without its extension — the same name `flows.registerFolder` gives it. `path`
 defaults to that name; `method` defaults to `GET`. Triggers of other types (for example the
-`interval` and `queue` triggers of `@codeinkit/worker-trigger`) are ignored here.
+`interval` and `queue` triggers of `@skuldai/worker-trigger`) are ignored here.
 
 `register(method, path, flowName)` adds a route by hand. `routes()` lists them.
 

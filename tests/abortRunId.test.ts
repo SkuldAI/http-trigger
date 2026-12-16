@@ -1,5 +1,5 @@
 import http from 'http';
-import { Flows, SupportedHooks } from '@codeinkit/flows';
+import { Flows, SupportedHooks } from '@skuldai/flows';
 import HttpTrigger, { HttpTriggerOptions } from '../src';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -43,7 +43,7 @@ function openRequest(port: number, path: string, onData?: (chunk: string) => voi
     });
 }
 
-describe('AbortSignal and runId (real @codeinkit/flows 4 engine)', () => {
+describe('AbortSignal and runId (real @skuldai/flows 4 engine)', () => {
     let stop: (() => Promise<void>) | undefined;
     const rejections: unknown[] = [];
     const onRejection = (reason: unknown) => { rejections.push(reason); };
